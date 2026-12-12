@@ -20,9 +20,9 @@ public class Calculator {
     public int times(int a, int b){
         return a * b;
     }
-    public int solver(){
+    public int solver() {
         return div(times(add(10, 7), dif(34, 18)), times(3, 4));
-
+    }
     public int solver(int rightSide, int leftConst, int multiplier){
         int step1 = dif(rightSide, leftConst);
         return div(step1, multiplier);
