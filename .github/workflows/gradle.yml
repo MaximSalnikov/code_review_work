@@ -5,24 +5,34 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  schedule:
+    - cron: '30 12 * * 3' 
+    - cron: '0 22 * * 5'    
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    
+    strategy:
+      fail-fast: false  # <-- Отключаем отмену остальных задач при падении одной
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        java: [11, 17]  
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up JDK 16
-        uses: actions/setup-java@v4
-        with:
-          java-version: '16'
-          distribution: 'temurin'
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-      - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew
-      - name: Build and test with Gradle Wrapper
-        run: ./gradlew build
-  
+    - uses: actions/checkout@v4
+    
+    - name: Set up JDK ${{ matrix.java }}
+      uses: actions/setup-java@v6  # <-- Обновили версию действия
+      with:
+        java-version: ${{ matrix.java }}
+        distribution: 'temurin'
+        
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+      
+    - name: Build and test with Gradle Wrapper
+      run: ./gradlew build
