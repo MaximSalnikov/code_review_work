@@ -17,10 +17,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     
     strategy:
-      fail-fast: false  # <-- Отключаем отмену остальных задач при падении одной
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        java: [11, 17]  
+        java: [11, 13, 17]
 
     steps:
     - uses: actions/checkout@v4
