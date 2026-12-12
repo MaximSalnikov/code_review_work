@@ -6,8 +6,8 @@ on:
   pull_request:
     branches: [ "main" ]
   schedule:
-    - cron: '30 12 * * 3' 
-    - cron: '0 22 * * 5'    
+    - cron: '30 12 * * 3'
+    - cron: '0 22 * * 5'
 
 permissions:
   contents: read
@@ -15,7 +15,6 @@ permissions:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
-    
     strategy:
       fail-fast: false
       matrix:
@@ -26,13 +25,16 @@ jobs:
     - uses: actions/checkout@v4
     
     - name: Set up JDK ${{ matrix.java }}
-      uses: actions/setup-java@v6  # <-- Обновили версию действия
+      uses: actions/setup-java@v4
       with:
         java-version: ${{ matrix.java }}
-        distribution: 'temurin'
+        distribution: 'zulu' 
         
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-      
-    - name: Build and test with Gradle Wrapper
-      run: ./gradlew build
+  
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: '8.14'
+        
+    - name: Build and test with Gradle
+      run: gradle build 
